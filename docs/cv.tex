@@ -1,0 +1,188 @@
+% LaTeX source for the CV linked from https://amshahriar.github.io/ (docs/cv.pdf)
+% Uses the resume document class (res.cls). Build: pdflatex cv.tex
+
+\documentclass{res}
+\setlength{\textheight}{9.8in} % increase text height to fit
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+% --- sleek formatting tweaks ---
+\definecolor{accent}{HTML}{16435A}   % refined deep petrol-blue accent
+\definecolor{blue}{HTML}{16435A}     % recolor existing links to the accent
+\renewcommand{\namefont}{\LARGE\bf\color{accent}}
+\renewcommand{\sectionfont}{\bf\scshape\color{accent}}
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent, pdfborder={0 0 0},
+  pdftitle={Shahriar Aghaeimeibodi - CV}, pdfauthor={Shahriar Aghaeimeibodi}}
+\newcommand{\me}{{\bf S. Aghaeimeibodi}}
+% Reverse-numbered list (newest = highest number); the item count is stored in the .aux file,
+% so run pdflatex twice after adding or removing items.
+\makeatletter
+\@fileswtrue % res.cls calls \nofiles; re-enable the .aux file for the item counts
+\newenvironment{revlist}[1]{%
+  \def\revlist@name{#1}%
+  \@ifundefined{revtot@#1}{\@namedef{revtot@#1}{0}}{}%
+  \begin{enumerate}[leftmargin=1.8em,topsep=2pt,itemsep=1pt]%
+  \def\labelenumi{\the\numexpr\@nameuse{revtot@#1}+1-\c@enumi\relax.}}%
+  {\immediate\write\@auxout{\string\global\string\@namedef{revtot@\revlist@name}{\the\value{enumi}}}%
+  \end{enumerate}}
+\makeatother
+\begin{document}
+\setcounter{page}{1}
+\pagenumbering{arabic}
+\name{{\bf Shahriar Aghaeimeibodi}\\[5pt]}     % the \\[5pt] adds a blank line after name
+\makeatletter
+\def\@tablebox#1{\begin{tabular}[t]{@{}c@{}}#1\end{tabular}}
+\makeatother
+\address{San Francisco CA, +1(240)551-9430 \\ \href{mailto:am.shahriar@gmail.com}{\color{blue}am.shahriar@gmail.com} $\vert $ \href{https://www.linkedin.com/in/shahriaraghaei/}{\color{blue}Linkedin} $\vert$ \href{https://tinyurl.com/2rxsuwsf}{\color{blue}Google Scholar} $\vert$ \href{https://amshahriar.github.io/}{\color{blue}Website}  }
+\begin{resume}
+
+\section{Profile}
+Quantum research scientist and manager with $\sim$10 years of experience in quantum hardware across
+superconducting qubits, diamond color centers, and semiconductor quantum dots. Work spans the design,
+simulation, and characterization of quantum devices, from superconducting qubit processors for
+fault-tolerant architectures to integrated quantum photonics. Author of 25+ peer-reviewed publications,
+including \emph{Nature} and multiple \emph{Physical Review X} papers.
+
+\section{Professional Experience}
+	\begin{itemize}
+	\item {{\bf January 2024 - Present}} --- Research Science Manager, Design Delivery (Quantum Hardware),\\
+	Center for Quantum Computing, Amazon Web Services, San Francisco, CA
+	\begin{itemize}[leftmargin=1.2em,topsep=2pt,itemsep=1pt]
+	\item Manage the design delivery team of 9 researchers, overseeing design projects for superconducting
+	qubit processors from inception to delivery of layout artifacts to fabrication.
+	\item Lead design and electromagnetic simulation of transmons, bosonic qubits, resonators, and packaging
+	(\href{https://awslabs.github.io/palace/stable/}{\color{blue}Palace}), supporting concatenated bosonic
+	and dual-rail erasure qubit architectures.
+	\item Develop loss budgets for transmon and bosonic qubits covering dielectric, radiative, package, and
+	environmental loss channels, validated against measured device data.
+	\item Contribute to open-source design and simulation tools
+	(\href{https://github.com/aws-cqc/DeviceLayout.jl}{\color{blue}DeviceLayout.jl}, Palace) and scripted
+	layout and design-rule-checking workflows.
+	\end{itemize}
+	\end{itemize}
+	\begin{itemize}
+	\item {{\bf October 2021 - January 2024}} --- Quantum Research Scientist,\\
+	Center for Quantum Computing, Amazon Web Services, San Francisco, CA
+	\begin{itemize}[leftmargin=1.2em,topsep=2pt,itemsep=1pt]
+	\item Design and simulation scientist for superconducting qubits: electromagnetic modeling, device physics,
+	and resonator and transmon design, including low-loss resonators from tantalum films.
+	\end{itemize}
+	\end{itemize}
+	\begin{itemize}
+	\item {{\bf January 2020 - September 2021}} --- Bloch Postdoctoral Fellow,\\
+	Edward L. Ginzton Laboratory, Stanford University, CA (Advisor: Prof. Jelena Vu\v{c}kovi\'c)
+	\begin{itemize}[leftmargin=1.2em,topsep=2pt,itemsep=1pt]
+	\item Photonic and electronic devices for tin-vacancy (SnV) and silicon-vacancy color centers in diamond:
+	electrical tuning, nanophotonic interfaces, and spin control.
+	\item Quantum frequency conversion devices translating color-center emission to the telecom band.
+	\end{itemize}
+	\end{itemize}
+	\begin{itemize}
+	\item {{\bf 2014 - 2019}} --- Graduate Research Assistant, Quantum Photonics Laboratory,\\
+	University of Maryland, College Park, MD (Advisor: Prof. Edo Waks)
+	\begin{itemize}[leftmargin=1.2em,topsep=2pt,itemsep=1pt]
+	\item Hybrid integration of solid-state quantum dots with silicon and lithium niobate photonics using a
+	pick-and-place technique based on focused ion beam milling.
+	\item Optoelectronics of 2D materials, and integrated photonics for trapped-ion quantum information
+	(in collaboration with Prof. Chris Monroe).
+	\end{itemize}
+	\end{itemize}
+
+\section{Education}
+    \begin{itemize}
+	\item {{\bf 2014 - 2019}} \emph{PhD, Electrical and Computer Engineering, University of Maryland, College Park} --- GPA 4.0/4.0.\\
+	Dissertation: \emph{Integrated Quantum Photonic Circuits with Quantum Dots} (Advisor: Prof. Edo Waks).
+	\item {{\bf 2014 - 2018}} \emph{MS, Electrical and Computer Engineering, University of Maryland, College Park} --- GPA 4.0/4.0.
+    \item {{\bf 2009 - 2014}} \emph{B.Sc. in Electrical Engineering} and \emph{B.Sc. in Physics}, Sharif University of Technology, Tehran, Iran.
+\end{itemize}
+
+\section{Skills}
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+\item{\bf Device design \& simulation:} Electromagnetic simulation (Palace, COMSOL, Sonnet, Lumerical FDTD/MODE),
+superconducting transmon and resonator design, packaging and enclosure design, photonic inverse design (SPINS),
+scripted CAD layout and design-rule checking (DeviceLayout.jl, KLayout, Python).
+\item{\bf Characterization:} Superconducting resonator loss extraction in the single-photon regime, material and
+interface loss modeling, quantum optical and single-photon measurements, cryogenic and vacuum systems.
+\item{\bf Computing:} Python, Julia, MATLAB; quantum simulation (QuTiP, QuantumOptics.jl, Qiskit); LabVIEW.
+\item{\bf Nanofabrication:} Optical and electron-beam lithography, CVD and electron-beam deposition, wet and dry
+etching; AFM, SEM, and focused ion beam microscopy.
+\item{\bf Management:} Team charters, procedures, onboarding and retrospectives; hiring scientists for open-ended
+research; developing and promoting researchers with diverse backgrounds.
+\end{itemize}
+
+\section{Honors and Awards}
+   \begin{itemize}[topsep=2pt,itemsep=1pt]
+\item {Early Career Distinguished Alumni Award, University of Maryland, 2026.}
+\item {Bloch Postdoctoral Fellowship in Quantum Science and Engineering, Stanford University, 2020.}
+\item {Distinguished Dissertation Award, ECE Department, University of Maryland, 2019.}
+\item {Finalist, Dean's Doctoral Student Research Award, Clark School of Engineering, University of Maryland, 2019.}
+\item {Ann G. Wylie Dissertation Fellowship, University of Maryland, 2019.}
+\item {Incubic/Milton Chang Travel Grant, Optical Society of America, 2018.}
+\item {Outstanding Graduate Assistant Award, University of Maryland, 2018.}
+\item {Clark School of Engineering Distinguished Graduate Fellowship, University of Maryland, 2014.}
+\end{itemize}
+
+\section{Journal Publications and Preprints}
+\begin{revlist}{journal}
+\item J. Minguzzi \emph{et al.}, ``Reproducible distributions of energy-relaxation times in superconducting qubits from broadband SWAP spectroscopy,'' arXiv:2611.33854, 2026.
+\item R. Acharya \emph{et al.}, ``Ultra-high Q-factor superconducting tantalum resonators on 300\,mm Si wafers,'' arXiv:2606.10719, 2026.
+\item C. Chen, \me, Y. Sato, M. H. Matheny, O. Painter, and J. Gao, ``Broadband high-precision measurement of two-level-system loss using multiwavelength superconducting resonators,'' \emph{Phys. Rev. Applied}, vol. 25, no. 1, p. 014045, 2026.
+\item G. Marcaud \emph{et al.}, ``Low-loss superconducting resonators fabricated from tantalum films grown at room temperature,'' \emph{Communications Materials}, vol. 6, no. 1, p. 182, 2025.
+\item C. Chen \emph{et al.}, ``Efficient methods for extracting superconducting resonator loss in the single-photon regime,'' \emph{J. Appl. Phys.}, vol. 137, no. 4, 2025.
+\item H. Putterman \emph{et al.}, ``Preserving phase coherence and linearity in cat qubits with exponential bit-flip suppression,'' \emph{Phys. Rev. X}, vol. 15, no. 1, p. 011070, 2025.
+\item H. Putterman \emph{et al.}, ``Hardware-efficient quantum error correction via concatenated bosonic qubits,'' \emph{Nature}, vol. 638, no. 8052, pp. 927--934, 2025.
+\item H. Levine \emph{et al.}, ``Demonstrating a long-coherence dual-rail erasure qubit using tunable transmons,'' \emph{Phys. Rev. X}, vol. 14, no. 1, p. 011051, 2024.
+\item E. I. Rosenthal \emph{et al.}, ``Single-shot readout and weak measurement of a tin-vacancy qubit in diamond,'' \emph{Phys. Rev. X}, vol. 14, no. 4, p. 041008, 2024.
+\item D. Riedel \emph{et al.}, ``Efficient photonic integration of diamond color centers and thin-film lithium niobate,'' \emph{ACS Photonics}, 2023.
+\item E. I. Rosenthal \emph{et al.}, ``Microwave spin control of a tin-vacancy qubit in diamond,'' \emph{Phys. Rev. X}, vol. 13, no. 3, p. 031022, 2023.
+\item K. Y. Yang \emph{et al.}, ``Multi-dimensional data transmission using inverse-designed silicon photonics and microcombs,'' \emph{Nature Communications}, vol. 13, no. 1, p. 7862, 2022.
+\item \me, D. Riedel, A. E. Rugar, C. Dory, and J. Vu\v{c}kovi\'c, ``Electrical tuning of tin-vacancy centers in diamond,'' \emph{Phys. Rev. Applied}, vol. 15, no. 6, p. 064010, 2021.
+\item A. E. Rugar \emph{et al.}, ``Quantum photonic interface for tin-vacancy centers in diamond,'' \emph{Phys. Rev. X}, vol. 11, no. 3, p. 031021, 2021.
+\item C.-M. Lee, M. A. Buyukkaya, S. Harper, \me, C. J. Richardson, and E. Waks, ``Bright telecom-wavelength single photons based on a tapered nanobeam,'' \emph{Nano Letters}, vol. 21, no. 1, pp. 323--329, 2020.
+\item A. E. Rugar \emph{et al.}, ``Narrow-linewidth tin-vacancy centers in a diamond waveguide,'' \emph{ACS Photonics}, vol. 7, no. 9, pp. 2356--2361, 2020.
+\item J.-H. Kim, \me, J. Carolan, D. Englund, and E. Waks, ``Hybrid integration methods for on-chip quantum photonics,'' \emph{Optica}, vol. 7, no. 4, pp. 291--308, 2020.
+\item C.-M. Lee, M. A. Buyukkaya, \me, A. Karasahin, C. J. Richardson, and E. Waks, ``A fiber-integrated nanobeam single photon source emitting at telecom wavelengths,'' \emph{Appl. Phys. Lett.}, vol. 114, no. 17, 2019.
+\item \me, C.-M. Lee, M. A. Buyukkaya, C. J. Richardson, and E. Waks, ``Large Stark tuning of InAs/InP quantum dots,'' \emph{Appl. Phys. Lett.}, vol. 114, no. 7, 2019.
+\item \me, J.-H. Kim, C.-M. Lee, M. A. Buyukkaya, C. Richardson, and E. Waks, ``Silicon photonic add-drop filter for quantum emitters,'' \emph{Optics Express}, vol. 27, no. 12, pp. 16882--16889, 2019.
+\item Z. Yang, \me, and E. Waks, ``Chiral light-matter interactions using spin-valley states in transition metal dichalcogenides,'' \emph{Optics Express}, vol. 27, no. 15, pp. 21367--21379, 2019.
+\item T. Cai, J.-H. Kim, Z. Yang, S. Dutta, \me, and E. Waks, ``Radiative enhancement of single quantum emitters in WSe$_2$ monolayers using site-controlled metallic nanopillars,'' \emph{ACS Photonics}, vol. 5, no. 9, pp. 3466--3471, 2018.
+\item J.-H. Kim, \me, C. J. Richardson, R. P. Leavitt, and E. Waks, ``Super-radiant emission from quantum dots in a nanophotonic waveguide,'' \emph{Nano Letters}, vol. 18, no. 8, pp. 4734--4740, 2018.
+\item \me\ \emph{et al.}, ``Integration of quantum dots with lithium niobate photonics,'' \emph{Appl. Phys. Lett.}, vol. 113, no. 22, 2018.
+\item S. Dutta, T. Cai, M. A. Buyukkaya, S. Barik, \me, and E. Waks, ``Coupling quantum emitters in WSe$_2$ monolayers to a metal-insulator-metal waveguide,'' \emph{Appl. Phys. Lett.}, vol. 113, no. 19, 2018.
+\item \me, J.-H. Kim, and E. Waks, ``Near-infrared emission from defect states in few-layer phosphorene,'' arXiv:1706.10189, 2017.
+\item J.-H. Kim, \me, C. J. Richardson, R. P. Leavitt, D. Englund, and E. Waks, ``Hybrid integration of solid-state quantum emitters on a silicon photonic chip,'' \emph{Nano Letters}, vol. 17, no. 12, pp. 7394--7400, 2017.
+\item T. Cai \emph{et al.}, ``Coupling emission from single localized defects in two-dimensional semiconductor to surface plasmon polaritons,'' \emph{Nano Letters}, vol. 17, no. 11, pp. 6564--6568, 2017.
+\end{revlist}
+
+\section{Invited Talks}
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+\item IEEE International Electron Devices Meeting (IEDM), San Francisco, CA, 2021: \emph{Quantum Photonics with SnV Centers in Diamond}.
+\item IEEE Photonics Conference, San Antonio, TX, 2019: \emph{Integrated Quantum Photonic Circuits with Quantum Dots}.
+\item SPIE Defense and Commercial Sensing, Orlando, FL, 2018: \emph{Hybrid Integration of Quantum Dots to Silicon Photonics}.
+\end{itemize}
+
+\section{Conference Presentations}
+\begin{revlist}{conf}
+\item \me\ \emph{et al.}, ``A nanophotonic interface for tin-vacancy spin qubits in diamond,'' Quantum Nanophotonic Materials, Devices, and Systems, SPIE, San Diego, CA, 2021.
+\item \me\ \emph{et al.}, ``Integration of quantum emitters with lithium niobate photonics,'' Conference on Lasers and Electro-Optics (CLEO), San Jose, CA, paper FM1M.3, 2019.
+\item \me\ \emph{et al.}, ``Large Stark tuning of InAs/InP quantum dots,'' APS March Meeting, Boston, MA, V24.00010, 2019.
+\item \me\ \emph{et al.}, ``A silicon photonic on-chip filter for quantum emitters,'' Frontiers in Optics, Optical Society of America, 2018.
+\item \me\ \emph{et al.}, ``Hybrid integration of solid-state quantum dots on a silicon-on-insulator photonic chip,'' APS March Meeting, Los Angeles, CA, Y28.00001, 2018.
+\item \me\ \emph{et al.}, ``Near infrared emission from defect states of atomically thin phosphorene,'' Conference on Lasers and Electro-Optics (CLEO), San Jose, CA, paper SW4K.4, 2017.
+\item \me\ \emph{et al.}, ``Near infrared emission from defects in few-layer phosphorene,'' APS March Meeting, New Orleans, LA, V30.00009, 2017.
+\end{revlist}
+
+\section{Media Coverage}
+\emph{Quantum Emitter Integration May Enable Quantum Circuits} (December 2017): Nature Photonics Research
+Highlights, Photonics Media, Semiconductor Today, Phys.org, EurekAlert!, ECN.
+
+\section{Teaching and Mentoring}
+\begin{itemize}[topsep=2pt,itemsep=1pt]
+\item Mentor to an ECE undergraduate researcher, Quantum Photonics Laboratory, UMD, 2017--2018
+(project: polarization-insensitive integrated optics for ion qubits).
+\item Teaching Assistant, ENEE486 Optoelectronics Lab (Prof. Dagenais), ECE Department, University of Maryland, Fall 2014.
+\end{itemize}
+
+\end{resume}
+\end{document}
